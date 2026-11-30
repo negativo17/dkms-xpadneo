@@ -3,7 +3,7 @@
 
 Name:       dkms-%{dkms_name}
 Version:    0.10.5
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:    Advanced Linux Driver for Xbox One Wireless Gamepad
 License:    GPL-2.0-only
 URL:        https://atar-axis.github.io/%{dkms_name}
@@ -18,6 +18,8 @@ BuildRequires:  sed
 Provides:   %{dkms_name}-kmod = %{?epoch:%{epoch}:}%{version}
 Requires:   %{dkms_name}-kmod-common = %{?epoch:%{epoch}:}%{version}
 Requires:   dkms
+Requires(post): dkms
+Requires(preun): dkms
 
 %description
 Advanced Linux Driver for Xbox One Wireless Gamepad.
@@ -51,6 +53,9 @@ dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 0.10.5-2
+- Require dkms for the scriptlets.
+
 * Tue Oct 20 2026 Simone Caronni <negativo17@gmail.com> - 0.10.5-1
 - Update to 0.10.5.
 
