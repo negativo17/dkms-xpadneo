@@ -3,7 +3,7 @@
 
 Name:       dkms-%{dkms_name}
 Version:    0.10.5
-Release:    2%{?dist}
+Release:    3%{?dist}
 Summary:    Advanced Linux Driver for Xbox One Wireless Gamepad
 License:    GPL-2.0-only
 URL:        https://atar-axis.github.io/%{dkms_name}
@@ -13,10 +13,13 @@ Source0:    https://github.com/atar-axis/%{dkms_name}/archive/v%{version}.tar.gz
 
 Source1:    %{name}.conf
 
+BuildRequires:  dkms-rpm-macros
 BuildRequires:  sed
 
 Provides:   %{dkms_name}-kmod = %{?epoch:%{epoch}:}%{version}
 Requires:   %{dkms_name}-kmod-common = %{?epoch:%{epoch}:}%{version}
+Requires:   dkms-xone
+Requires:   dkms-xpad-noone
 Requires:   dkms
 Requires(post): dkms
 Requires(preun): dkms
@@ -40,19 +43,19 @@ mkdir -p %{buildroot}%{_usrsrc}/%{dkms_name}-%{version}/
 cp -fr hid-xpadneo/src/* %{buildroot}%{_usrsrc}/%{dkms_name}-%{version}/
 
 %post
-dkms add -m %{dkms_name} -v %{version} -q --rpm_safe_upgrade || :
-# Rebuild and make available for the currently running kernel:
-dkms build -m %{dkms_name} -v %{version} -q --force
-dkms install -m %{dkms_name} -v %{version} -q --force
+%dkms_post
 
 %preun
-# Remove all versions from DKMS registry:
-dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
+%dkms_preun
 
 %files
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.10.5-3
+- Use the dkms scriptlet macros.
+- Require dkms-xone and dkms-xpad-noone.
+
 * Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 0.10.5-2
 - Require dkms for the scriptlets.
 
