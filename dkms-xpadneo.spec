@@ -2,8 +2,8 @@
 %global dkms_name xpadneo
 
 Name:       dkms-%{dkms_name}
-Version:    0.10.5
-Release:    3%{?dist}
+Version:    0.10.6
+Release:    1%{?dist}
 Summary:    Advanced Linux Driver for Xbox One Wireless Gamepad
 License:    GPL-2.0-only
 URL:        https://atar-axis.github.io/%{dkms_name}
@@ -52,6 +52,9 @@ cp -fr hid-xpadneo/src/* %{buildroot}%{_usrsrc}/%{dkms_name}-%{version}/
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Fri Dec 25 2026 Simone Caronni <negativo17@gmail.com> - 0.10.6-1
+- Update to 0.10.6.
+
 * Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.10.5-3
 - Use the dkms scriptlet macros.
 - Require dkms-xone and dkms-xpad-noone.
